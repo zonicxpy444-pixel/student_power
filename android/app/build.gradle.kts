@@ -7,7 +7,7 @@ plugins {
 
 android {
     namespace = "com.example.student_power"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = 36
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
