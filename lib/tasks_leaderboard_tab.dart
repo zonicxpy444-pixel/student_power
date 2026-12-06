@@ -33,7 +33,7 @@ class TasksTab extends StatelessWidget {
         final referralsCount = userData['referralsCount'] ?? 0;
         final claimed = List<String>.from(userData['claimedTasks'] ?? []);
 
-        final List> missions = [
+        final missions = [
           {
             'id': 'first_post',
             'title': 'Publish Your First Post / Reel',
