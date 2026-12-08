@@ -23,19 +23,15 @@ class StudentPowerApp extends StatelessWidget {
       title: 'Student Power',
       debugShowCheckedModeBanner: false,
       theme: ThemeData.dark().copyWith(
-        scaffoldBackgroundColor: const Color(0xFF0D0D15),
+        scaffoldBackgroundColor: const Color(0xFF0A0A12),
         colorScheme: const ColorScheme.dark(
           primary: Colors.deepPurpleAccent,
-          secondary: Colors.cyanAccent,
-          surface: Color(0xFF161622),
+          secondary: Colors.pinkAccent,
+          surface: Color(0xFF141422),
         ),
         appBarTheme: const AppBarTheme(
-          backgroundColor: Color(0xFF12121D),
+          backgroundColor: Color(0xFF0A0A12),
           elevation: 0,
-        ),
-        cardTheme: CardThemeData(
-          color: const Color(0xFF1A1A2E),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
         ),
       ),
       home: StreamBuilder<User?>(
@@ -54,7 +50,6 @@ class StudentPowerApp extends StatelessWidget {
   }
 }
 
-// ==================== AUTH SCREEN (+70 PTS REFERRAL) ====================
 class AuthScreen extends StatefulWidget {
   const AuthScreen({super.key});
 
@@ -171,7 +166,7 @@ class _AuthScreenState extends State<AuthScreen> {
                   shape: BoxShape.circle,
                   gradient: LinearGradient(colors: [Colors.deepPurpleAccent, Colors.pinkAccent]),
                 ),
-                child: const Icon(Icons.bolt, size: 54, color: Colors.white),
+                child: const Icon(Icons.bolt, size: 52, color: Colors.white),
               ),
               const SizedBox(height: 16),
               const Text(
@@ -180,34 +175,51 @@ class _AuthScreenState extends State<AuthScreen> {
               ),
               const SizedBox(height: 6),
               Text(
-                isLogin ? 'Welcome back, Creator' : 'Join & Earn Rewards',
-                style: const TextStyle(color: Colors.white60),
+                isLogin ? 'Welcome back' : 'Join & Earn Rewards',
+                style: const TextStyle(color: Colors.white54),
               ),
               const SizedBox(height: 24),
               if (!isLogin) ...[
                 TextField(
                   controller: _nameController,
-                  decoration: const InputDecoration(labelText: 'Your Name', border: OutlineInputBorder()),
+                  decoration: InputDecoration(
+                    labelText: 'Your Name',
+                    filled: true,
+                    fillColor: Colors.white.withOpacity(0.05),
+                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide.none),
+                  ),
                 ),
                 const SizedBox(height: 12),
               ],
               TextField(
                 controller: _emailController,
-                decoration: const InputDecoration(labelText: 'Email', border: OutlineInputBorder()),
+                decoration: InputDecoration(
+                  labelText: 'Email',
+                  filled: true,
+                  fillColor: Colors.white.withOpacity(0.05),
+                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide.none),
+                ),
               ),
               const SizedBox(height: 12),
               TextField(
                 controller: _passwordController,
                 obscureText: true,
-                decoration: const InputDecoration(labelText: 'Password (min 6 chars)', border: OutlineInputBorder()),
+                decoration: InputDecoration(
+                  labelText: 'Password (min 6 chars)',
+                  filled: true,
+                  fillColor: Colors.white.withOpacity(0.05),
+                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide.none),
+                ),
               ),
               if (!isLogin) ...[
                 const SizedBox(height: 12),
                 TextField(
                   controller: _referralController,
-                  decoration: const InputDecoration(
+                  decoration: InputDecoration(
                     labelText: 'Referral Code (Optional)',
-                    border: OutlineInputBorder(),
+                    filled: true,
+                    fillColor: Colors.white.withOpacity(0.05),
+                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide.none),
                   ),
                 ),
               ],
@@ -220,8 +232,9 @@ class _AuthScreenState extends State<AuthScreen> {
                         backgroundColor: Colors.deepPurpleAccent,
                         foregroundColor: Colors.white,
                         minimumSize: const Size.fromHeight(50),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                       ),
-                      child: Text(isLogin ? 'Login' : 'Create Account'),
+                      child: Text(isLogin ? 'Login' : 'Create Account', style: const TextStyle(fontSize: 16)),
                     ),
               TextButton(
                 onPressed: () => setState(() => isLogin = !isLogin),
@@ -235,7 +248,6 @@ class _AuthScreenState extends State<AuthScreen> {
   }
 }
 
-// ==================== 5-TAB MAIN NAVIGATION ====================
 class MainNavigationScreen extends StatefulWidget {
   const MainNavigationScreen({super.key});
 
@@ -257,9 +269,9 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
   final List<String> _titles = const [
     'Student Power',
     'Reels',
-    'Tasks & Refer',
+    'Missions',
     'Leaderboard',
-    'Private Chats',
+    'Chats',
   ];
 
   @override
@@ -294,47 +306,48 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
     final uid = FirebaseAuth.instance.currentUser?.uid ?? '';
     return Scaffold(
       appBar: AppBar(
-        title: Text(_titles[_currentIndex], style: const TextStyle(fontWeight: FontWeight.bold)),
+        title: Text(_titles[_currentIndex], style: const TextStyle(fontWeight: FontWeight.bold, letterSpacing: 0.4)),
         actions: [
           StreamBuilder<DocumentSnapshot>(
             stream: FirebaseFirestore.instance.collection('users').doc(uid).snapshots(),
             builder: (context, snapshot) {
               final pts = (snapshot.data?.data() as Map<String, dynamic>?)?['points'] ?? 0;
               return Container(
-                margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 6),
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                margin: const EdgeInsets.symmetric(vertical: 11, horizontal: 6),
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 3),
                 decoration: BoxDecoration(
                   gradient: const LinearGradient(colors: [Colors.amber, Colors.orangeAccent]),
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Row(
                   children: [
-                    const Icon(Icons.stars, size: 17, color: Colors.black87),
+                    const Icon(Icons.stars, size: 16, color: Colors.black87),
                     const SizedBox(width: 4),
-                    Text('$pts pts', style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.black87)),
+                    Text('$pts', style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.black87)),
                   ],
                 ),
               );
             },
           ),
           IconButton(
-            icon: const Icon(Icons.logout),
+            icon: const Icon(Icons.logout, size: 21),
             onPressed: () => FirebaseAuth.instance.signOut(),
           ),
         ],
       ),
       body: _screens[_currentIndex],
       bottomNavigationBar: NavigationBar(
-        backgroundColor: const Color(0xFF12121D),
-        indicatorColor: Colors.deepPurpleAccent.withOpacity(0.3),
+        height: 64,
+        backgroundColor: const Color(0xFF0E0E18),
+        indicatorColor: Colors.deepPurpleAccent.withOpacity(0.25),
         selectedIndex: _currentIndex,
         onDestinationSelected: (index) => setState(() => _currentIndex = index),
         destinations: const [
-          NavigationDestination(icon: Icon(Icons.home_filled), label: 'Feed'),
+          NavigationDestination(icon: Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home_filled), label: 'Feed'),
           NavigationDestination(icon: Icon(Icons.slow_motion_video), label: 'Reels'),
-          NavigationDestination(icon: Icon(Icons.military_tech), label: 'Tasks'),
-          NavigationDestination(icon: Icon(Icons.emoji_events), label: 'Rank'),
-          NavigationDestination(icon: Icon(Icons.chat_bubble), label: 'Chats'),
+          NavigationDestination(icon: Icon(Icons.military_tech_outlined), selectedIcon: Icon(Icons.military_tech), label: 'Tasks'),
+          NavigationDestination(icon: Icon(Icons.emoji_events_outlined), selectedIcon: Icon(Icons.emoji_events), label: 'Rank'),
+          NavigationDestination(icon: Icon(Icons.chat_bubble_outline), selectedIcon: Icon(Icons.chat_bubble), label: 'Chats'),
         ],
       ),
     );
