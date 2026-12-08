@@ -14,7 +14,7 @@ class FeedTab extends StatelessWidget {
     final textController = TextEditingController();
     final linkController = TextEditingController();
     final fileSizeController = TextEditingController();
-    String postType = 'News / Post';
+    String postType = 'Community Update';
     String? pickedLocalPath;
     String? pickedFileName;
     bool isVideoFile = false;
@@ -22,57 +22,74 @@ class FeedTab extends StatelessWidget {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      backgroundColor: const Color(0xFF161622),
+      backgroundColor: const Color(0xFF13131F),
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setModalState) => Padding(
           padding: EdgeInsets.only(
-            left: 16,
-            right: 16,
+            left: 18,
+            right: 18,
             top: 20,
-            bottom: MediaQuery.of(ctx).viewInsets.bottom + 20,
+            bottom: MediaQuery.of(ctx).viewInsets.bottom + 22,
           ),
           child: SingleChildScrollView(
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('Create Post / Share Media',
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.white)),
-                const SizedBox(height: 12),
+                Center(
+                  child: Container(
+                    width: 40,
+                    height: 4,
+                    decoration: BoxDecoration(color: Colors.white24, borderRadius: BorderRadius.circular(10)),
+                  ),
+                ),
+                const SizedBox(height: 14),
+                const Text('New Post', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.white)),
+                const SizedBox(height: 14),
                 DropdownButtonFormField<String>(
                   value: postType,
-                  dropdownColor: const Color(0xFF1E1E2E),
+                  dropdownColor: const Color(0xFF1C1C2E),
                   style: const TextStyle(color: Colors.white),
-                  decoration: const InputDecoration(
-                    labelText: 'Category',
-                    border: OutlineInputBorder(),
-                    isDense: true,
+                  decoration: InputDecoration(
+                    labelText: 'Topic',
+                    filled: true,
+                    fillColor: Colors.white.withOpacity(0.05),
+                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide.none),
                   ),
                   items: const [
-                    DropdownMenuItem(value: 'News / Post', child: Text('📰 News / Community Post')),
-                    DropdownMenuItem(value: 'Video Post', child: Text('🎬 Video Post')),
-                    DropdownMenuItem(value: 'Large File (2GB+)', child: Text('📦 Large File (2GB+ Ready)')),
+                    DropdownMenuItem(value: 'Community Update', child: Text('📰 News & Update')),
+                    DropdownMenuItem(value: 'Video Post', child: Text('🎬 Video')),
+                    DropdownMenuItem(value: 'Large File (2GB+)', child: Text('📦 Large File (2GB+)')),
                   ],
-                  onChanged: (val) => setModalState(() => postType = val ?? 'News / Post'),
+                  onChanged: (val) => setModalState(() => postType = val ?? 'Community Update'),
                 ),
-                const SizedBox(height: 10),
+                const SizedBox(height: 12),
                 TextField(
                   controller: textController,
                   maxLines: 3,
                   style: const TextStyle(color: Colors.white),
-                  decoration: const InputDecoration(
-                    hintText: 'Write news, update, or caption...',
-                    border: OutlineInputBorder(),
+                  decoration: InputDecoration(
+                    hintText: 'Share something with the community...',
+                    hintStyle: const TextStyle(color: Colors.white38),
+                    filled: true,
+                    fillColor: Colors.white.withOpacity(0.05),
+                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide.none),
                   ),
                 ),
-                const SizedBox(height: 10),
+                const SizedBox(height: 12),
                 Row(
                   children: [
                     Expanded(
-                      child: OutlinedButton.icon(
+                      child: ElevatedButton.icon(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.white.withOpacity(0.08),
+                          foregroundColor: Colors.white,
+                          elevation: 0,
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                        ),
                         onPressed: () async {
                           final picker = ImagePicker();
                           final vid = await picker.pickVideo(source: ImageSource.gallery);
@@ -88,13 +105,19 @@ class FeedTab extends StatelessWidget {
                             });
                           }
                         },
-                        icon: const Icon(Icons.video_library, color: Colors.purpleAccent),
-                        label: const Text('Pick Video', style: TextStyle(color: Colors.white)),
+                        icon: const Icon(Icons.video_library, color: Colors.pinkAccent, size: 18),
+                        label: const Text('Video'),
                       ),
                     ),
-                    const SizedBox(width: 8),
+                    const SizedBox(width: 10),
                     Expanded(
-                      child: OutlinedButton.icon(
+                      child: ElevatedButton.icon(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.white.withOpacity(0.08),
+                          foregroundColor: Colors.white,
+                          elevation: 0,
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                        ),
                         onPressed: () async {
                           final res = await FilePicker.platform.pickFiles(withReadStream: true);
                           if (res != null && res.files.isNotEmpty) {
@@ -112,23 +135,23 @@ class FeedTab extends StatelessWidget {
                             });
                           }
                         },
-                        icon: const Icon(Icons.attach_file, color: Colors.cyanAccent),
-                        label: const Text('Pick 2GB+ File', style: TextStyle(color: Colors.white)),
+                        icon: const Icon(Icons.attach_file, color: Colors.cyanAccent, size: 18),
+                        label: const Text('2GB+ File'),
                       ),
                     ),
                   ],
                 ),
                 if (pickedFileName != null) ...[
-                  const SizedBox(height: 8),
+                  const SizedBox(height: 10),
                   Container(
-                    padding: const EdgeInsets.all(8),
+                    padding: const EdgeInsets.all(10),
                     decoration: BoxDecoration(
-                      color: Colors.deepPurple.withOpacity(0.25),
-                      borderRadius: BorderRadius.circular(8),
+                      color: Colors.deepPurpleAccent.withOpacity(0.2),
+                      borderRadius: BorderRadius.circular(12),
                     ),
                     child: Row(
                       children: [
-                        Icon(isVideoFile ? Icons.movie : Icons.insert_drive_file, color: Colors.amberAccent),
+                        Icon(isVideoFile ? Icons.movie : Icons.insert_drive_file, color: Colors.amberAccent, size: 20),
                         const SizedBox(width: 8),
                         Expanded(
                           child: Text(
@@ -141,24 +164,28 @@ class FeedTab extends StatelessWidget {
                     ),
                   ),
                 ],
-                const SizedBox(height: 10),
+                const SizedBox(height: 12),
                 TextField(
                   controller: linkController,
                   style: const TextStyle(color: Colors.white),
-                  decoration: const InputDecoration(
-                    hintText: 'Direct MP4 Video / Cloud Link (Optional)',
-                    prefixIcon: Icon(Icons.link),
-                    border: OutlineInputBorder(),
+                  decoration: InputDecoration(
+                    hintText: 'Cloud / MP4 Link (Optional)',
+                    hintStyle: const TextStyle(color: Colors.white38),
+                    prefixIcon: const Icon(Icons.link, color: Colors.white54),
+                    filled: true,
+                    fillColor: Colors.white.withOpacity(0.05),
+                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide.none),
                   ),
                 ),
-                const SizedBox(height: 14),
+                const SizedBox(height: 16),
                 SizedBox(
                   width: double.infinity,
-                  child: ElevatedButton.icon(
+                  child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.deepPurpleAccent,
                       foregroundColor: Colors.white,
-                      padding: const EdgeInsets.symmetric(vertical: 14),
+                      padding: const EdgeInsets.symmetric(vertical: 15),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                     ),
                     onPressed: () async {
                       final text = textController.text.trim();
@@ -181,6 +208,7 @@ class FeedTab extends StatelessWidget {
                         'user': authorName,
                         'uid': user.uid,
                         'likes': [],
+                        'commentsCount': 0,
                         'createdAt': FieldValue.serverTimestamp(),
                       });
 
@@ -190,14 +218,8 @@ class FeedTab extends StatelessWidget {
                       });
 
                       if (ctx.mounted) Navigator.pop(ctx);
-                      if (context.mounted) {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(content: Text('Published successfully!')),
-                        );
-                      }
                     },
-                    icon: const Icon(Icons.send),
-                    label: const Text('Publish Now'),
+                    child: const Text('Publish Post', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
                   ),
                 ),
               ],
@@ -206,6 +228,194 @@ class FeedTab extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  void _showCommentsSheet(BuildContext context, String collectionName, String docId) {
+    final commentController = TextEditingController();
+    final currentUid = FirebaseAuth.instance.currentUser?.uid ?? '';
+
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: const Color(0xFF13131F),
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (ctx) => Padding(
+        padding: EdgeInsets.only(bottom: MediaQuery.of(ctx).viewInsets.bottom),
+        child: SizedBox(
+          height: MediaQuery.of(ctx).size.height * 0.65,
+          child: Column(
+            children: [
+              const SizedBox(height: 12),
+              Container(
+                width: 40,
+                height: 4,
+                decoration: BoxDecoration(color: Colors.white24, borderRadius: BorderRadius.circular(10)),
+              ),
+              const Padding(
+                padding: EdgeInsets.symmetric(vertical: 12),
+                child: Text('Comments', style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold, color: Colors.white)),
+              ),
+              const Divider(color: Colors.white12, height: 1),
+              Expanded(
+                child: StreamBuilder<QuerySnapshot>(
+                  stream: FirebaseFirestore.instance
+                      .collection(collectionName)
+                      .doc(docId)
+                      .collection('comments')
+                      .orderBy('createdAt', descending: false)
+                      .snapshots(),
+                  builder: (context, snapshot) {
+                    if (!snapshot.hasData) return const Center(child: CircularProgressIndicator());
+                    final comments = snapshot.data!.docs;
+                    if (comments.isEmpty) {
+                      return const Center(
+                        child: Text('No comments yet. Be the first!', style: TextStyle(color: Colors.white54)),
+                      );
+                    }
+                    return ListView.builder(
+                      padding: const EdgeInsets.all(14),
+                      itemCount: comments.length,
+                      itemBuilder: (context, idx) {
+                        final cDoc = comments[idx];
+                        final cData = cDoc.data() as Map<String, dynamic>;
+                        final isMyComment = cData['uid'] == currentUid;
+                        return Padding(
+                          padding: const EdgeInsets.only(bottom: 12),
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              CircleAvatar(
+                                radius: 15,
+                                backgroundColor: Colors.deepPurpleAccent,
+                                child: Text(
+                                  (cData['user'] ?? 'U').toString()[0].toUpperCase(),
+                                  style: const TextStyle(fontSize: 12, color: Colors.white),
+                                ),
+                              ),
+                              const SizedBox(width: 10),
+                              Expanded(
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                                  decoration: BoxDecoration(
+                                    color: Colors.white.withOpacity(0.06),
+                                    borderRadius: BorderRadius.circular(14),
+                                  ),
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Text(cData['user'] ?? 'Member',
+                                          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12, color: Colors.cyanAccent)),
+                                      const SizedBox(height: 2),
+                                      Text(cData['text'] ?? '', style: const TextStyle(color: Colors.white, fontSize: 14)),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                              if (isMyComment)
+                                IconButton(
+                                  icon: const Icon(Icons.delete_outline, size: 18, color: Colors.white38),
+                                  onPressed: () async {
+                                    await cDoc.reference.delete();
+                                    await FirebaseFirestore.instance.collection(collectionName).doc(docId).update({
+                                      'commentsCount': FieldValue.increment(-1),
+                                    });
+                                  },
+                                ),
+                            ],
+                          ),
+                        );
+                      },
+                    );
+                  },
+                ),
+              ),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                decoration: const BoxDecoration(
+                  color: Color(0xFF0E0E17),
+                  border: Border(top: BorderSide(color: Colors.white12)),
+                ),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: TextField(
+                        controller: commentController,
+                        style: const TextStyle(color: Colors.white),
+                        decoration: InputDecoration(
+                          hintText: 'Write a comment...',
+                          hintStyle: const TextStyle(color: Colors.white38),
+                          contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                          filled: true,
+                          fillColor: Colors.white.withOpacity(0.07),
+                          border: OutlineInputBorder(borderRadius: BorderRadius.circular(24), borderSide: BorderSide.none),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    CircleAvatar(
+                      backgroundColor: Colors.deepPurpleAccent,
+                      child: IconButton(
+                        icon: const Icon(Icons.send, color: Colors.white, size: 18),
+                        onPressed: () async {
+                          final txt = commentController.text.trim();
+                          if (txt.isEmpty) return;
+                          final user = FirebaseAuth.instance.currentUser!;
+                          final uDoc = await FirebaseFirestore.instance.collection('users').doc(user.uid).get();
+                          final uName = (uDoc.data()?['name'] ?? user.email?.split('@')[0] ?? 'Member').toString();
+
+                          await FirebaseFirestore.instance
+                              .collection(collectionName)
+                              .doc(docId)
+                              .collection('comments')
+                              .add({
+                            'uid': user.uid,
+                            'user': uName,
+                            'text': txt,
+                            'createdAt': FieldValue.serverTimestamp(),
+                          });
+                          await FirebaseFirestore.instance.collection(collectionName).doc(docId).update({
+                            'commentsCount': FieldValue.increment(1),
+                          });
+                          commentController.clear();
+                        },
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _confirmDeletePost(BuildContext context, String docId, String authorUid) async {
+    final confirm = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: const Color(0xFF1A1A2E),
+        title: const Text('Delete Post?', style: TextStyle(color: Colors.white)),
+        content: const Text('Are you sure you want to delete your post?', style: TextStyle(color: Colors.white70)),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancel')),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text('Delete', style: TextStyle(color: Colors.redAccent)),
+          ),
+        ],
+      ),
+    );
+    if (confirm == true) {
+      await FirebaseFirestore.instance.collection('notes').doc(docId).delete();
+      if (authorUid.isNotEmpty) {
+        await FirebaseFirestore.instance.collection('users').doc(authorUid).update({
+          'postsCount': FieldValue.increment(-1),
+        });
+      }
+    }
   }
 
   int _calculatePointsFromLikes(int likeCount) {
@@ -250,12 +460,12 @@ class FeedTab extends StatelessWidget {
   Widget build(BuildContext context) {
     final currentUid = FirebaseAuth.instance.currentUser?.uid ?? '';
     return Scaffold(
-      floatingActionButton: FloatingActionButton.extended(
+      floatingActionButton: FloatingActionButton(
         backgroundColor: Colors.deepPurpleAccent,
         foregroundColor: Colors.white,
+        shape: const CircleBorder(),
         onPressed: () => _showCreatePostDialog(context),
-        icon: const Icon(Icons.add_circle_outline),
-        label: const Text('Create'),
+        child: const Icon(Icons.add, size: 28),
       ),
       body: StreamBuilder<QuerySnapshot>(
         stream: FirebaseFirestore.instance
@@ -267,137 +477,152 @@ class FeedTab extends StatelessWidget {
           final docs = snapshot.data!.docs;
           if (docs.isEmpty) {
             return const Center(
-              child: Text('No posts yet. Tap + Create to share news, videos, or files!'),
+              child: Text('No posts yet. Tap + to share!', style: TextStyle(color: Colors.white54)),
             );
           }
 
-          return ListView.builder(
-            padding: const EdgeInsets.only(bottom: 85, top: 8),
+          return ListView.separated(
+            padding: const EdgeInsets.only(bottom: 90, top: 6),
             itemCount: docs.length,
+            separatorBuilder: (_, __) => const Divider(color: Colors.white10, height: 1),
             itemBuilder: (context, index) {
               final doc = docs[index];
               final data = doc.data() as Map<String, dynamic>;
               final likes = List.from(data['likes'] ?? []);
               final isLiked = likes.contains(currentUid);
+              final commentsCount = data['commentsCount'] ?? 0;
               final fileLink = (data['fileLink'] ?? '').toString();
               final localPath = (data['localPath'] ?? '').toString();
               final fileName = (data['fileName'] ?? '').toString();
               final fileSize = (data['fileSize'] ?? '').toString();
               final isVideo = data['isVideo'] == true;
-              final category = (data['category'] ?? 'News / Post').toString();
+              final category = (data['category'] ?? 'Community Update').toString();
               final authorUid = (data['uid'] ?? '').toString();
+              final isMyPost = authorUid == currentUid;
 
-              return Container(
-                margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-                decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    colors: [Color(0xFF1A1A2E), Color(0xFF16213E)],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: Colors.white10),
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.all(14),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          CircleAvatar(
-                            backgroundColor: Colors.deepPurpleAccent,
+              return Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.all(2),
+                          decoration: const BoxDecoration(
+                            shape: BoxShape.circle,
+                            gradient: LinearGradient(colors: [Colors.pinkAccent, Colors.deepPurpleAccent]),
+                          ),
+                          child: CircleAvatar(
+                            radius: 19,
+                            backgroundColor: const Color(0xFF141420),
                             child: Text(
                               (data['user'] ?? 'M').toString()[0].toUpperCase(),
                               style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
                             ),
                           ),
-                          const SizedBox(width: 10),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(data['user'] ?? 'Member',
-                                    style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white, fontSize: 15)),
-                                Text(category, style: const TextStyle(fontSize: 11, color: Colors.cyanAccent)),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                      if ((data['text'] ?? '').toString().isNotEmpty) ...[
-                        const SizedBox(height: 10),
-                        Text(data['text'], style: const TextStyle(fontSize: 15, color: Colors.white)),
-                      ],
-                      if (isVideo && (localPath.isNotEmpty || fileLink.isNotEmpty)) ...[
-                        const SizedBox(height: 12),
-                        InlineVideoPlayerWidget(
-                          localPath: localPath,
-                          networkUrl: fileLink,
                         ),
-                      ] else if (fileLink.isNotEmpty || fileName.isNotEmpty) ...[
-                        const SizedBox(height: 10),
-                        Container(
-                          padding: const EdgeInsets.all(10),
-                          decoration: BoxDecoration(
-                            color: Colors.white.withOpacity(0.06),
-                            borderRadius: BorderRadius.circular(10),
-                            border: Border.all(color: Colors.deepPurpleAccent.withOpacity(0.4)),
-                          ),
-                          child: Row(
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              const Icon(Icons.folder_zip, color: Colors.amberAccent, size: 28),
-                              const SizedBox(width: 10),
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      fileName.isNotEmpty ? fileName : 'Shared Cloud File',
-                                      style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
-                                    ),
-                                    if (fileSize.isNotEmpty)
-                                      Text('Size: $fileSize',
-                                          style: const TextStyle(fontSize: 11, color: Colors.cyanAccent)),
-                                    if (fileLink.isNotEmpty)
-                                      Text(fileLink,
-                                          maxLines: 1,
-                                          overflow: TextOverflow.ellipsis,
-                                          style: const TextStyle(fontSize: 11, color: Colors.white60)),
-                                  ],
-                                ),
-                              ),
-                              if (fileLink.isNotEmpty)
-                                IconButton(
-                                  icon: const Icon(Icons.copy, color: Colors.white70, size: 20),
-                                  onPressed: () {
-                                    Clipboard.setData(ClipboardData(text: fileLink));
-                                    ScaffoldMessenger.of(context).showSnackBar(
-                                      const SnackBar(content: Text('Link copied!')),
-                                    );
-                                  },
-                                ),
+                              Text(data['user'] ?? 'Member',
+                                  style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white, fontSize: 15)),
+                              Text(category, style: const TextStyle(fontSize: 11, color: Colors.white54)),
                             ],
                           ),
                         ),
+                        if (isMyPost)
+                          IconButton(
+                            icon: const Icon(Icons.delete_outline, color: Colors.white54, size: 20),
+                            tooltip: 'Delete Post',
+                            onPressed: () => _confirmDeletePost(context, doc.id, authorUid),
+                          ),
                       ],
-                      const Divider(color: Colors.white12, height: 22),
-                      InkWell(
-                        onTap: () => _toggleLike(doc.id, authorUid, likes),
+                    ),
+                    if ((data['text'] ?? '').toString().isNotEmpty) ...[
+                      const SizedBox(height: 10),
+                      Text(data['text'], style: const TextStyle(fontSize: 15, color: Colors.white, height: 1.35)),
+                    ],
+                    if (isVideo && (localPath.isNotEmpty || fileLink.isNotEmpty)) ...[
+                      const SizedBox(height: 12),
+                      InlineVideoPlayerWidget(localPath: localPath, networkUrl: fileLink),
+                    ] else if (fileLink.isNotEmpty || fileName.isNotEmpty) ...[
+                      const SizedBox(height: 10),
+                      Container(
+                        padding: const EdgeInsets.all(12),
+                        decoration: BoxDecoration(
+                          color: Colors.white.withOpacity(0.05),
+                          borderRadius: BorderRadius.circular(14),
+                        ),
                         child: Row(
-                          mainAxisSize: MainAxisSize.min,
                           children: [
-                            Icon(
-                              isLiked ? Icons.favorite : Icons.favorite_border,
-                              color: isLiked ? Colors.pinkAccent : Colors.white70,
+                            const Icon(Icons.folder_zip_rounded, color: Colors.amberAccent, size: 28),
+                            const SizedBox(width: 10),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    fileName.isNotEmpty ? fileName : 'Attached File',
+                                    style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
+                                  ),
+                                  if (fileSize.isNotEmpty)
+                                    Text(fileSize, style: const TextStyle(fontSize: 11, color: Colors.cyanAccent)),
+                                  if (fileLink.isNotEmpty)
+                                    Text(fileLink,
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: const TextStyle(fontSize: 11, color: Colors.white54)),
+                                ],
+                              ),
                             ),
-                            const SizedBox(width: 6),
-                            Text('${likes.length}', style: const TextStyle(color: Colors.white)),
+                            if (fileLink.isNotEmpty)
+                              IconButton(
+                                icon: const Icon(Icons.copy, color: Colors.white70, size: 19),
+                                onPressed: () {
+                                  Clipboard.setData(ClipboardData(text: fileLink));
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    const SnackBar(content: Text('Link copied!')),
+                                  );
+                                },
+                              ),
                           ],
                         ),
                       ),
                     ],
-                  ),
+                    const SizedBox(height: 12),
+                    Row(
+                      children: [
+                        InkWell(
+                          onTap: () => _toggleLike(doc.id, authorUid, likes),
+                          child: Row(
+                            children: [
+                              Icon(
+                                isLiked ? Icons.favorite : Icons.favorite_border,
+                                color: isLiked ? Colors.pinkAccent : Colors.white70,
+                                size: 22,
+                              ),
+                              const SizedBox(width: 6),
+                              Text('${likes.length}', style: const TextStyle(color: Colors.white70, fontSize: 14)),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(width: 24),
+                        InkWell(
+                          onTap: () => _showCommentsSheet(context, 'notes', doc.id),
+                          child: Row(
+                            children: [
+                              const Icon(Icons.chat_bubble_outline_rounded, color: Colors.white70, size: 21),
+                              const SizedBox(width: 6),
+                              Text('$commentsCount', style: const TextStyle(color: Colors.white70, fontSize: 14)),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
                 ),
               );
             },
@@ -457,22 +682,22 @@ class _InlineVideoPlayerWidgetState extends State<InlineVideoPlayerWidget> {
     if (_hasError) {
       return Container(
         padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(color: Colors.black38, borderRadius: BorderRadius.circular(10)),
+        decoration: BoxDecoration(color: Colors.white.withOpacity(0.05), borderRadius: BorderRadius.circular(14)),
         child: SelectableText(
-          widget.networkUrl.isNotEmpty ? widget.networkUrl : 'Video saved on device',
+          widget.networkUrl.isNotEmpty ? widget.networkUrl : 'Video on device',
           style: const TextStyle(color: Colors.lightBlueAccent, fontSize: 12),
         ),
       );
     }
     if (!_initialized || _controller == null) {
       return Container(
-        height: 180,
-        decoration: BoxDecoration(color: Colors.black45, borderRadius: BorderRadius.circular(12)),
+        height: 200,
+        decoration: BoxDecoration(color: Colors.white.withOpacity(0.05), borderRadius: BorderRadius.circular(16)),
         child: const Center(child: CircularProgressIndicator()),
       );
     }
     return ClipRRect(
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: BorderRadius.circular(16),
       child: Stack(
         alignment: Alignment.center,
         children: [
